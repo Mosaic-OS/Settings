@@ -205,6 +205,7 @@ import com.android.settings.security.SecurityAdvancedSettings;
 import com.android.settings.security.SecuritySettings;
 import com.android.settings.shortcut.CreateShortcut;
 import com.android.settings.sound.MediaControlsSettings;
+import com.android.settings.sound.VolumeStepsSettings;
 import com.android.settings.statusbar.NetworkTrafficSettingsFragment;
 import com.android.settings.statusbar.StatusBarSettingsFragment;
 import com.android.settings.statusbar.SystemIconsSettingsFragment;
@@ -414,6 +415,7 @@ public class SettingsGateway {
             InteractAcrossProfilesSettings.class.getName(),
             InteractAcrossProfilesDetails.class.getName(),
             MediaControlsSettings.class.getName(),
+            VolumeStepsSettings.class.getName(),
             NetworkProviderSettings.class.getName(),
             NetworkSelectSettings.class.getName(),
             AlarmsAndRemindersDetails.class.getName(),

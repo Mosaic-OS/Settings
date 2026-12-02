@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The MosaicOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="volume_steps_title">Hangerőléptékek</string>
+    <string name="volume_steps_summary">Az egyes hangok hangerőléptékeinek száma</string>
+    <plurals name="volume_steps_count">
+        <item quantity="one">%1$d lépték</item>
+        <item quantity="other">%1$d lépték</item>
+    </plurals>
+</resources>

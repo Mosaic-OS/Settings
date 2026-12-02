@@ -113,7 +113,7 @@ public class SliderVolumizer implements OnSliderTouchListener, OnChangeListener,
     private final AudioManager mAudioManager;
     private final NotificationManager mNotificationManager;
     private final int mStreamType;
-    private final int mMaxStreamVolume;
+    private int mMaxStreamVolume;
     private boolean mAffectedByRingerMode;
     private boolean mNotificationOrRing;
     private final Receiver mReceiver = new Receiver();
@@ -273,6 +273,20 @@ public class SliderVolumizer implements OnSliderTouchListener, OnChangeListener,
         return stream == AudioManager.STREAM_MUSIC;
     }
 
+    void updateRange(int max) {
+        if (max == mMaxStreamVolume) return;
+        if (mHandler != null) mHandler.removeMessages(MSG_SET_STREAM_VOLUME);
+        mUiHandler.removeMessages(H.UPDATE_SLIDER);
+        mMaxStreamVolume = max;
+        mOriginalStreamVolume = mAudioManager.getStreamVolume(mStreamType);
+        mLastProgress = mOriginalStreamVolume;
+        mLastAudibleStreamVolume = mAudioManager.getLastAudibleStreamVolume(mStreamType);
+        if (mSlider != null) {
+            mSlider.setValueTo(max);
+            updateSliderState();
+        }
+    }
+
     public void setSlider(Slider slider) {
         if (mSlider != null) {
             mSlider.clearOnChangeListeners();
@@ -296,24 +310,28 @@ public class SliderVolumizer implements OnSliderTouchListener, OnChangeListener,
                 || (!mAllowRinger && isNotificationOrRing(mStreamType))));
     }
 
+    private void setSliderLevel(float value) {
+        mSlider.setValue(Math.max(mSlider.getValueFrom(), Math.min(value, mSlider.getValueTo())));
+    }
+
     protected void updateSliderState() {
         final boolean zenMuted = isZenMuted();
         mSlider.setEnabled(!zenMuted);
         if (zenMuted) {
-            mSlider.setValue(mLastAudibleStreamVolume);
+            setSliderLevel(mLastAudibleStreamVolume);
         } else if (mNotificationOrRing && (mRingerMode == AudioManager.RINGER_MODE_VIBRATE
                 || mRingerMode == AudioManager.RINGER_MODE_SILENT)) {
             // For ringer-mode affected streams, show volume as zero when ringermode is vibrate
             if (mStreamType == AudioManager.STREAM_RING) {
-                mSlider.setValue(0.0f);
+                setSliderLevel(0.0f);
             } else if (mStreamType == AudioManager.STREAM_NOTIFICATION && mMuted) {
-                mSlider.setValue(0.0f);
+                setSliderLevel(0.0f);
                 mSlider.setEnabled(false);
             }
         } else if (mMuted) {
-            mSlider.setValue(0.0f);
+            setSliderLevel(0.0f);
         } else {
-            mSlider.setValue(mLastProgress > -1 ? mLastProgress : mOriginalStreamVolume);
+            setSliderLevel(mLastProgress > -1 ? mLastProgress : mOriginalStreamVolume);
         }
     }
 
@@ -555,8 +573,8 @@ public class SliderVolumizer implements OnSliderTouchListener, OnChangeListener,
         public void handleMessage(Message msg) {
             if (msg.what == UPDATE_SLIDER) {
                 if (mSlider != null) {
-                    mLastProgress = msg.arg1;
-                    mLastAudibleStreamVolume = msg.arg2;
+                    mLastProgress = Math.min(msg.arg1, mMaxStreamVolume);
+                    mLastAudibleStreamVolume = Math.min(msg.arg2, mMaxStreamVolume);
                     final boolean muted = ((Boolean) msg.obj).booleanValue();
                     if (muted != mMuted) {
                         mMuted = muted;

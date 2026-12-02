@@ -18,7 +18,10 @@ package com.android.settings.sound;
 
 import static com.android.internal.jank.InteractionJankMonitor.CUJ_SETTINGS_SLIDER;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.media.AudioManager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
@@ -46,7 +49,15 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
 
     private final InteractionJankMonitor mJankMonitor = InteractionJankMonitor.getInstance();
 
-    private int mStream;
+    private int mStream = -1;
+    private boolean mAttached;
+    private boolean mRegistered;
+    private final BroadcastReceiver mRangeReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            refreshRange();
+        }
+    };
     @Nullable
     private SliderVolumizer mVolumizer;
     @VisibleForTesting
@@ -97,7 +108,24 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
 
     public void setStream(int stream) {
         mStream = stream;
-        setMax(mAudioManager.getStreamMaxVolume(mStream));
+        observeRange();
+        refreshRange();
+    }
+
+    private void observeRange() {
+        if (mAttached && !mRegistered && mStream >= 0) {
+            getContext().registerReceiver(mRangeReceiver,
+                    new IntentFilter(AudioManager.ACTION_MAX_CHANGED), Context.RECEIVER_NOT_EXPORTED);
+            mRegistered = true;
+        }
+    }
+
+    private void refreshRange() {
+        int max = mAudioManager.getStreamMaxVolume(mStream);
+        if (mVolumizer != null) {
+            mVolumizer.updateRange(max);
+        }
+        setMax(max);
         // Use getStreamMinVolumeInt for non-public stream type
         // eg: AudioManager.STREAM_BLUETOOTH_SCO
         setMin(mAudioManager.getStreamMinVolumeInt(mStream));
@@ -113,7 +141,20 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
     }
 
     @Override
+    public void onAttached() {
+        super.onAttached();
+        mAttached = true;
+        observeRange();
+        if (mStream >= 0) refreshRange();
+    }
+
+    @Override
     public void onDetached() {
+        mAttached = false;
+        if (mRegistered) {
+            getContext().unregisterReceiver(mRangeReceiver);
+            mRegistered = false;
+        }
         destroyVolumizer();
         super.onDetached();
     }

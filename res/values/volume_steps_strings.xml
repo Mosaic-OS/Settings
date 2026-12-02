@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The MosaicOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="volume_steps_title">Volume steps</string>
+    <string name="volume_steps_summary">Choose the number of volume steps for each sound</string>
+    <plurals name="volume_steps_count">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+</resources>
