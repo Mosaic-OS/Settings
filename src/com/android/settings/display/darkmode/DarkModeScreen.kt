@@ -107,6 +107,7 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
         preferenceHierarchy(context) {
             +DarkModeTopIntroPreference()
             +DarkModeMainSwitchPreference(darkModeStorage, isUiOnly)
+            +BlackThemePreference(context, darkModeStorage)
             +TwilightLocationPreference()
             +PreferenceCategory(
                 key = "dark_theme_group",
