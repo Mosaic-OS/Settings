@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The MosaicOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/volume_steps_title">
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="max_music_volume"
+        android:title="@string/media_volume_option_title"
+        android:persistent="false"
+        app:controller="com.android.settings.sound.VolumeStepsPreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="max_call_volume"
+        android:title="@string/call_volume_option_title"
+        android:persistent="false"
+        app:controller="com.android.settings.sound.VolumeStepsPreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="max_ring_volume"
+        android:title="@string/separate_ring_volume_option_title"
+        android:persistent="false"
+        app:controller="com.android.settings.sound.VolumeStepsPreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="max_notification_volume"
+        android:title="@string/notification_volume_option_title"
+        android:persistent="false"
+        app:controller="com.android.settings.sound.VolumeStepsPreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="max_alarm_volume"
+        android:title="@string/alarm_volume_option_title"
+        android:persistent="false"
+        app:controller="com.android.settings.sound.VolumeStepsPreferenceController" />
+    <com.android.settingslib.widget.ButtonPreference
+        android:key="volume_steps_reset"
+        android:title="@string/menu_restore"
+        android:icon="@drawable/ic_restore"
+        android:persistent="false"
+        app:buttonPreferenceSize="normal"
+        app:buttonPreferenceType="tonal"
+        app:searchable="false"
+        app:controller="com.android.settings.sound.VolumeStepsResetPreferenceController" />
+</PreferenceScreen>

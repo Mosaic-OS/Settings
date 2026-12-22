@@ -106,6 +106,13 @@
             android:order="-130"
             settings:userRestriction="no_adjust_volume"
             settings:controller="com.android.settings.notification.AssistantVolumePreferenceController"/>
+
+        <Preference
+            android:key="volume_steps"
+            android:title="@string/volume_steps_title"
+            android:summary="@string/volume_steps_summary"
+            android:fragment="com.android.settings.sound.VolumeStepsSettings"
+            android:order="-120"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Vibrations and haptics category -->
