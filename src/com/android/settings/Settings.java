@@ -367,6 +367,10 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    public static class BluetoothDevelopmentSettingsActivity extends SettingsActivity {
+        /* empty */
+    }
+
     public static class AccessibilitySettingsActivity extends SettingsActivity {
         /* empty */
     }
