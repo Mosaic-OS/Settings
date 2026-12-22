@@ -14,7 +14,9 @@ import android.view.View;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.TwoStatePreference;
 
+import com.android.internal.util.StatusBarClockPosition;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -29,10 +31,13 @@ public class StatusBarSettingsFragment extends DashboardFragment
 
     // AOSP's StatusBarSettings inflates the same XML, so our entries are hidden there by default.
     private static final String[] MOSAIC_KEYS = {
-            "status_bar_quick_qs_pulldown", "network_traffic_settings"};
+            "status_bar_quick_qs_pulldown", "network_traffic_settings",
+            "status_bar_system_icons", "status_bar_clock_category"};
 
     private static final String QUICK_PULLDOWN_TAG = "StatusBarQuickPulldown";
     private static final String STATUS_BAR_QUICK_QS_PULLDOWN = "status_bar_quick_qs_pulldown";
+
+    private static final String CLOCK_SECONDS = "clock_seconds";
 
     private static final int PULLDOWN_DIR_NONE = 0;
     private static final int PULLDOWN_DIR_RIGHT = 1;
@@ -40,6 +45,8 @@ public class StatusBarSettingsFragment extends DashboardFragment
     private static final int PULLDOWN_DIR_BOTH = 3;
 
     private ListPreference mQuickPulldown;
+    private ListPreference mClockPosition;
+    private TwoStatePreference mClockSeconds;
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -63,6 +70,14 @@ public class StatusBarSettingsFragment extends DashboardFragment
         if (mQuickPulldown != null) {
             mQuickPulldown.setOnPreferenceChangeListener(this);
         }
+        mClockPosition = findPreference(StatusBarClockPosition.SETTING);
+        if (mClockPosition != null) {
+            mClockPosition.setOnPreferenceChangeListener(this);
+        }
+        mClockSeconds = findPreference(CLOCK_SECONDS);
+        if (mClockSeconds != null) {
+            mClockSeconds.setOnPreferenceChangeListener(this);
+        }
     }
 
     @Override
@@ -72,6 +87,32 @@ public class StatusBarSettingsFragment extends DashboardFragment
             getActivity().setTitle(getString(R.string.status_bar_settings));
         }
         updateQuickPulldown();
+        updateClockPreferences();
+    }
+
+    private void updateClockPreferences() {
+        if (mClockPosition != null) {
+            // The center is only offered where no camera cutout would cover the clock.
+            final boolean centerAllowed = StatusBarClockPosition.isCenterAllowed(getContext());
+            final String left = getString(R.string.status_bar_custom_clock_left);
+            final String right = getString(R.string.status_bar_custom_clock_right);
+            mClockPosition.setEntries(centerAllowed
+                    ? new CharSequence[] {
+                            left, getString(R.string.status_bar_custom_clock_center), right}
+                    : new CharSequence[] {left, right});
+            mClockPosition.setEntryValues(centerAllowed
+                    ? new CharSequence[] {StatusBarClockPosition.LEFT,
+                            StatusBarClockPosition.CENTER, StatusBarClockPosition.RIGHT}
+                    : new CharSequence[] {
+                            StatusBarClockPosition.LEFT, StatusBarClockPosition.RIGHT});
+            mClockPosition.setValue(StatusBarClockPosition.resolve(getContext(),
+                    Settings.Secure.getString(
+                            getContentResolver(), StatusBarClockPosition.SETTING)));
+        }
+        if (mClockSeconds != null) {
+            mClockSeconds.setChecked(
+                    Settings.Secure.getInt(getContentResolver(), CLOCK_SECONDS, 0) != 0);
+        }
     }
 
     private void updateQuickPulldown() {
@@ -89,6 +130,14 @@ public class StatusBarSettingsFragment extends DashboardFragment
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
+        if (preference == mClockPosition) {
+            return Settings.Secure.putString(getContentResolver(),
+                    StatusBarClockPosition.SETTING, (String) newValue);
+        }
+        if (preference == mClockSeconds) {
+            return Settings.Secure.putInt(
+                    getContentResolver(), CLOCK_SECONDS, (Boolean) newValue ? 1 : 0);
+        }
         if (preference == mQuickPulldown) {
             if (!(newValue instanceof String)) {
                 Log.w(QUICK_PULLDOWN_TAG, "Invalid quick pulldown selection type");

@@ -83,6 +83,34 @@
             android:summary="@string/battery_percentage_summary_status_bar"
             settings:controller="com.android.settings.display.BatteryPercentagePreferenceController" />
 
+        <!-- MosaicOS: shown only by StatusBarSettingsFragment. -->
+        <PreferenceScreen
+            android:fragment="com.android.settings.statusbar.SystemIconsSettingsFragment"
+            android:key="status_bar_system_icons"
+            android:title="@string/status_bar_custom_system_icons"
+            android:summary="@string/status_bar_custom_system_icons_summary"
+            settings:isPreferenceVisible="false" />
+
+    </PreferenceCategory>
+
+    <!-- MosaicOS: shown only by StatusBarSettingsFragment, which handles these keys. -->
+    <PreferenceCategory
+        android:key="status_bar_clock_category"
+        android:title="@string/status_bar_custom_clock"
+        settings:isPreferenceVisible="false">
+
+        <ListPreference
+            android:key="status_bar_clock_position"
+            android:title="@string/status_bar_custom_clock_position"
+            android:summary="%s"
+            android:persistent="false"
+            android:dialogTitle="@string/status_bar_custom_clock_position" />
+
+        <SwitchPreferenceCompat
+            android:key="clock_seconds"
+            android:title="@string/status_bar_custom_clock_seconds"
+            android:persistent="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
