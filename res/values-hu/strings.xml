@@ -6810,4 +6810,8 @@
     <string name="ras_store_description_text" msgid="2322267269546801065">"Ez az alkalmazásbolt regisztrálva van az Androiddal, és alkalmazásokat telepíthet az eszközre, valamint kezelheti az eszközön lévő alkalmazásokat. Az alkalmazásvéleményeket, a letöltéseket és a frissítéseket a fejlesztő kezeli."</string>
     <string name="ras_store_learn_more_text" msgid="2597294879344351421">"További információ a regisztrált alkalmazásboltokról"</string>
     <string name="adb_permanently_disabled_summary">Véglegesen letiltva. Az ADB használatához állítsa vissza a készülék gyári beállításait.</string>
+
+    <!-- Fingerprint single attempt -->
+    <string name="fingerprint_single_attempt_title">Egyetlen próbálkozás</string>
+    <string name="fingerprint_single_attempt_summary">Ha az eszköz nem ismeri fel az ujjlenyomatát az első próbálkozáskor, a feloldáshoz meg kell adnia a PIN-kódját vagy jelszavát. Egy véletlen érintés is elhasználhatja ezt a próbálkozást.</string>
 </resources>
