@@ -19,6 +19,14 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/status_bar_settings_title">
 
+    <!-- MosaicOS: shown only by StatusBarSettingsFragment, which handles these keys. -->
+    <PreferenceScreen
+        android:fragment="com.android.settings.statusbar.NetworkTrafficSettingsFragment"
+        android:key="network_traffic_settings"
+        android:title="@string/network_traffic_settings_title"
+        android:summary="@string/network_traffic_settings_summary"
+        settings:isPreferenceVisible="false" />
+
     <PreferenceCategory
         android:key="notification_icons_category"
         android:title="@string/notification_icons_category"
