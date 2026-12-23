@@ -16,6 +16,7 @@
     <string name="sandboxed_google_play">Elkülönített Google Play</string>
     <string name="sandboxed_google_play_work_profile">Elkülönített Google Play (munkahelyi profil)</string>
 
+    <string name="private_space_hide_discoverability_warning">A privát tér elrejtése nem fedi el azt a tényt, hogy létezik ilyen. A rendszer más részei felfedhetik egy privát tér meglétét.</string>
     <string name="user_settings_send_censored_notifications_to_current">Értesítések küldése az aktuális felhasználónak</string>
     <string name="user_settings_send_censored_notifications_to_current_summary">A zárolási képernyő értesítései továbbításra kerülnek az aktuális felhasználónak, ha aktív marad a háttérben. Csak a felhasználó neve, az alkalmazás neve és az értesítés időpontja jelenik meg.</string>
 
@@ -110,6 +111,8 @@ hogy az aktuális hálózatnak van‑e internetkapcsolata. Léteznek HTTP, HTTPS
 "Ha nincsenek csatlakoztatott eszközök, a Bluetooth a kiválasztott időtúllépés után kikapcsol."
     </string>
 
+    <string name="nfc_auto_off_title">NFC automatikus kikapcsolása</string>
+    <string name="nfc_auto_off_footer">Ha nincsenek csatlakoztatott címkék vagy olvasók, az NFC a kiválasztott időtúllépést követően kikapcsol.</string>
     <string name="widevine_provisioning_title">Widevine hozzárendelés</string>
     <string name="widevine_provisioning_enabled_grapheneos_proxy">GrapheneOS proxy</string>
     <string name="widevine_provisioning_enabled_google_server">Google szerver</string>
@@ -208,6 +211,17 @@ A kényszerhelyzeti PIN ugyan úgy működik, mint a kényszerhelyzeti jelszó."
     <string name="duress_pwd_delete_error">A kényszerhelyzeti PIN és jelszó nem kerültek törlésre.\n\nRészletek:\n%1$s</string>
     <string name="duress_pwd_error_dialog_dismiss">Bezár</string>
 
+    <string name="biometric_second_factor_pin_title">Másodfokú PIN</string>
+    <string name="biometric_second_factor_pin_description">Ha be van állítva másodfokú PIN-kód, akkor az eszköz ujjlenyomattal történő feloldásához - az ujjlenyomat felismerését követő néhány másodpercen belül - a PIN-kód megadása is szükséges. Túl sok sikertelen kísérlet után a képernyőzár feloldása válik szükségessé.</string>
+    <string name="biometric_second_factor_pin_set_title">PIN-kód beállítása</string>
+    <string name="biometric_second_factor_pin_change_title">PIN-kód módosítása</string>
+    <string name="biometric_second_factor_pin_delete_title">PIN-kód törlése</string>
+    <string name="biometric_second_factor_pin_delete_dialog_title">Törli a másodfokú PIN-kódot?</string>
+    <string name="biometric_second_factor_pin_delete_dialog_message">Ujjlenyomatos feloldás használata esetén ajánlott mindig beállítani egy másodfokú PIN-kódot. Ennek törlése csökkenti az eszköz biztonságát.</string>
+    <string name="biometric_second_factor_pin_setup_title">Állítson be egy másodfokú PIN-kódot</string>
+    <string name="biometric_second_factor_pin_enter">Adja meg a másodfokú PIN-kódot</string>
+    <string name="biometric_second_factor_pin_confirm">Másodfokú PIN-kód megerősítése</string>
+    <string name="biometric_second_factor_pin_change_failed">Nem sikerült módosítani a másodfokú PIN-kódot</string>
     <string name="alt_touchscreen_mode_title">Alternatív érintőképernyő mód</string>
     <string name="alt_touchscreen_mode_summary">Ez az üzemmód kevésbé érzékeny a hamis érintésekre. Ne engedélyezze, hacsak nem tapasztal érintőképernyő‑problémákat.</string>
     <string name="alt_touchscreen_mode_confirm_message">Erősítse meg, hogy az érintőképernyő működik. Megerősítés hiányában az alternatív érintőképernyő mód néhány másodperc múlva letiltásra kerül.</string>
@@ -322,11 +336,11 @@ Megbízhatatlan szolgáltatást okozhat. Saját felelősségére használja.
     <string name="cert_transparency_dl_footer">A Certificate Transparency (CT) egy olyan internetes szabvány, amelynek célja a digitális tanúsítványok biztonságának növelése. Előírja a tanúsítvány-kibocsátók (CA-k) számára, hogy minden kiadott tanúsítványt egy nyilvános naplóban rögzítsenek, ezzel növelve a tanúsítvány-kibocsátási folyamat átláthatóságát és elszámoltathatóságát. Az összes tanúsítvány ellenőrizhető nyilvántartása révén a CT jelentősen megnehezíti a rosszándékú szereplők számára a tanúsítványok hamisítását, a kibocsátók számára pedig a téves kiadást. Ez segíti az alkalmazások védelmét a „közbeékelődéses” (man-in-the-middle) támadásokkal és egyéb biztonsági fenyegetésekkel szemben.</string>
     <string name="secret_profile_title">Titkos profil beállítása</string>
     <string name="secret_profile_description">"Létrehozhat egy titkos profilt, amely nem jelenik meg a rendszerben, és amelyhez csak egy Ön által megadott kóddal lehet hozzáférni.
-    
+
 Csak egy titkos profilt hozhat létre. Ha új titkos profilt állít be, az előző törlődik.
-    
+
 A megadott kód beírása után a rendszer átvált a titkos profilra, amely onnan törölhető.
-    
+
 A jelszót a felhasználói jelszó helyett bármely jelszót igénylő felületen be lehet írni, például a zárolási képernyőn vagy a munka/profil jelszó kérésénél. A PIN ugyanúgy működik, mint a jelszó."</string>
     <string name="secret_profile_pwd_enter_pin">Adja meg a titkos PIN-kódot</string>
     <string name="secret_profile_pwd_confirm_pin">Erősítse meg a titkos PIN-kódot</string>
@@ -341,7 +355,7 @@ A jelszót a felhasználói jelszó helyett bármely jelszót igénylő felület
 \nHa már létezik titkos profil, <b>az törlésre kerül, és egy újjal lesz helyettesítve.</b>
 \nHa a felhasználói PIN-kód/jelszó helyett a titkos PIN-kódot/jelszót adja meg, a rendszer <b>azonnal átvált a titkos profilra.</b>
 \n\nHa a felhasználóváltás nincs engedélyezve, a munkamenet befejezése nélkül nem válthat át a titkos profilról."</string>
-	<string name="app_clipboard_read_title">Hozzáférés a vágólaphoz</string>
+    <string name="app_clipboard_read_title">Hozzáférés a vágólaphoz</string>
     <string name="app_clipboard_read_summary">Szabályozza hogyan férnek hozzá az alkalmazások a vágólaphoz, és hogy megjelenjenek-e a hozzáférésről szóló üzenetek</string>
     <string name="app_clipboard_read_intro">Válassza ki, mikor olvashatják az alkalmazások a vágólap tartalmát, és hogy megjelenjen-e üzenet a sikeres vagy blokkolt hozzáférés esetén.</string>
     <string name="app_clipboard_read_messages_category_title">Üzenetek</string>
